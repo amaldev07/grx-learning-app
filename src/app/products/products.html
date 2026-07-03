@@ -1,1 +1,27 @@
 <p>products works!</p>
+<button type="button" (click)="loadProducts()">
+    Load Users
+</button>
+
+@if (loading$ | async) {
+<p>Loading users...</p>
+}
+
+
+@if (error$ | async; as error) {
+<p style="color: red;">{{ error }}</p>
+}
+
+
+@if (products$ | async; as products) {
+<ul>
+    @for (product of products; track product.id) {
+    <li>
+        <strong>{{ product.title }}</strong> - {{ product.price }}
+    </li>
+    <li>
+        <span>{{product.category}}</span>
+    </li>
+    }
+</ul>
+}

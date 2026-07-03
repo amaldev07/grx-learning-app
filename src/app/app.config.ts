@@ -9,6 +9,8 @@ import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { routes } from './app.routes';
 import { usersFeatureKey, usersReducer } from './users/users.reducer';
 import { UsersEffects } from './users/users.effects';
+import { productsFeatureKey, productsReducer } from './products/products.reducer';
+import { ProductsEffects } from './products/products.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -20,10 +22,12 @@ export const appConfig: ApplicationConfig = {
 
     provideStore({
       [usersFeatureKey]: usersReducer,
+      [productsFeatureKey]: productsReducer,
     }),
 
     provideEffects([
       UsersEffects,
+      ProductsEffects
     ]),
 
     provideStoreDevtools({

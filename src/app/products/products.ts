@@ -1,11 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ProductsFacadeService } from './products.facade';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-products',
-  imports: [],
+  imports: [AsyncPipe],
   templateUrl: './products.html',
   styleUrl: './products.scss',
 })
 export class Products {
+  private productsFacade = inject(ProductsFacadeService);
 
+  products$ = this.productsFacade.products$;
+  loading$ = this.productsFacade.loading$;
+  error$ = this.productsFacade.error$;
+
+  loadProducts(): void {
+    this.productsFacade.loadProducts();
+  }
 }
