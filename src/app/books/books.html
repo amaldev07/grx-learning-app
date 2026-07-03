@@ -1,1 +1,23 @@
-<p>books works!</p>
+<h2>Users NgRx Demo</h2>
+
+<button type="button" (click)="loadBooks()">
+  Load Books
+</button>
+
+@if (loading$ | async) {
+<p>Loading books...</p>
+}
+
+@if (error$ | async; as error) {
+<p style="color: red;">{{ error }}</p>
+}
+
+@if (books$ | async; as books) {
+<ul>
+  @for (book of books; track book.id) {
+  <li>
+    <strong>{{ book.title }}</strong>
+  </li>
+  }
+</ul>
+}

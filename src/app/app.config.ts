@@ -11,6 +11,8 @@ import { usersFeatureKey, usersReducer } from './users/users.reducer';
 import { UsersEffects } from './users/users.effects';
 import { productsFeatureKey, productsReducer } from './products/products.reducer';
 import { ProductsEffects } from './products/products.effects';
+import { booksFeatureKey, booksReducer } from './books/books.reducer';
+import { BooksEffects } from './books/book.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -23,11 +25,13 @@ export const appConfig: ApplicationConfig = {
     provideStore({
       [usersFeatureKey]: usersReducer,
       [productsFeatureKey]: productsReducer,
+      [booksFeatureKey]: booksReducer,
     }),
 
     provideEffects([
       UsersEffects,
-      ProductsEffects
+      ProductsEffects,
+      BooksEffects
     ]),
 
     provideStoreDevtools({
