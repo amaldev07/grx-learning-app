@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { UsersComponent } from './users/users.component';
 import { Products } from './products/products';
 import { Books } from './books/books';
+import { OrdersComponent } from './product-orders/orders.component';
 
 export const routes: Routes = [
   {
@@ -20,5 +21,9 @@ export const routes: Routes = [
   {
     path: 'books',
     component: Books
+  },
+  {
+    path: 'products/orders',
+    component: OrdersComponent
   }
 ];
