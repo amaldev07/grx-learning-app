@@ -21,11 +21,11 @@ export const selectOrdersError = createSelector(
 );
 
 export const selectTotalOrders = createSelector(
-    selectOrdersState,
-    (state) => state.orders.length
+    selectOrders,
+    (orders) => orders.length
 );
 
 export const selectFirstTenOrders = createSelector(
-    selectOrdersState,
-    (state) => state.orders.slice(0,10)
+    selectOrders,
+    (orders) => orders.slice(0, 10)
 );
