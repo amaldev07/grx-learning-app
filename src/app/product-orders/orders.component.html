@@ -12,8 +12,8 @@
 }
 
 <div>Total Orders - {{ totalOrders$ | async }}</div>
-
-@if (orders$ | async; as orders) {
+@if (firstTenOrders$ | async; as orders) {
+<div>Showing Top Ten Orders</div>
 <ul>
     @for (order of orders; track order.id) {
     <li style="margin-bottom: 10px;">

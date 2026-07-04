@@ -16,6 +16,7 @@ export class OrdersComponent {
   error$ = this.ordersFacade.error$;
   
   totalOrders$ = this.ordersFacade.totalOrders$;
+  firstTenOrders$ = this.ordersFacade.firstTenOrders$;
 
   loadOrders() {
     this.ordersFacade.loadOrders();
