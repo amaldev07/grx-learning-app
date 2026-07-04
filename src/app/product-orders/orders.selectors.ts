@@ -19,8 +19,7 @@ export const selectOrdersError = createSelector(
     selectOrdersState,
     (state) => state.error
 );
-/* selectTotalOrders
-); */
+
 export const selectTotalOrders = createSelector(
     selectOrdersState,
     (state) => state.orders.length
