@@ -1,1 +1,24 @@
-<p>orders.component works!</p>
+<button type="button" (click)="loadOrders()">
+    Load Users
+</button>
+
+@if (loading$ | async) {
+<p>Loading users...</p>
+}
+
+@if (error$ | async; as error) {
+<p style="color: red;">{{ error }}</p>
+}
+
+
+@if (orders$ | async; as orders) {
+<ul>
+    @for (order of orders; track order.id) {
+    <li style="margin-bottom: 10px;">
+        <strong>{{ order.id }}</strong>-<strong>{{ order.title }}</strong>
+        <br />
+        <span>{{order.body}}</span>
+    </li>
+    }
+</ul>
+}

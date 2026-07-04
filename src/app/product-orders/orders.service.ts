@@ -1,0 +1,15 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { Order } from './orders.model';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class OrdersService {
+  private http = inject(HttpClient);
+
+  getOrders(): Observable<Order[]> {
+    return this.http.get<Order[]>('https://jsonplaceholder.typicode.com/posts');
+  }
+}

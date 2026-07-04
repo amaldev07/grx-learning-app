@@ -7,8 +7,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 @Component({
   selector: 'app-products',
   imports: [
-    AsyncPipe,
-    RouterLink, RouterLinkActive
+    AsyncPipe
   ],
   templateUrl: './products.html',
   styleUrl: './products.scss',
