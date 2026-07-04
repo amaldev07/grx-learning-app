@@ -1,3 +1,5 @@
+Access Live app @ https://amaldev07.github.io/ngrx-learning-app/users
+
 ng new ngrx-learning-app --routing --style=scss
 cd ngrx-learning-app
 
