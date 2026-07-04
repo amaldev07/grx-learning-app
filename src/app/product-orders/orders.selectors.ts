@@ -2,20 +2,20 @@ import { createFeatureSelector, createSelector } from '@ngrx/store';
 import { OrdersState } from './orders.model';
 import { ordersFeatureKey } from './orders.reducer';
 
-export const selectProductsState =
+export const selectOrdersState =
     createFeatureSelector<OrdersState>(ordersFeatureKey);
 
 export const selectOrders = createSelector(
-    selectProductsState,
+    selectOrdersState,
     (state) => state.orders
 );
 
 export const selectOrdersLoading = createSelector(
-    selectProductsState,
+    selectOrdersState,
     (state) => state.loading
 );
 
 export const selectOrdersError = createSelector(
-    selectProductsState,
+    selectOrdersState,
     (state) => state.error
 );

@@ -3,7 +3,7 @@ import { OrdersFacadeService } from './orders.facade';
 import { AsyncPipe } from '@angular/common';
 
 @Component({
-  selector: 'app-orders.component',
+  selector: 'app-orders',
   imports: [AsyncPipe],
   templateUrl: './orders.component.html',
   styleUrl: './orders.component.scss',
