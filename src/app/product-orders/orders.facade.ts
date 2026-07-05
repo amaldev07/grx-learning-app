@@ -40,7 +40,7 @@ export class OrdersFacadeService {
         this.store.dispatch(OrdersActions.loadSelectedOrder({ id }));
     }
 
-    cerateOrder(title: string, body: string) {
+    createOrder(title: string, body: string) {
         let order: Omit<Order, 'id'> = {
             userId: 1,
             title,

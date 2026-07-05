@@ -29,6 +29,8 @@ export class OrdersComponent {
     this.ordersFacade.loadOrders();
   }
   createOrder() {
-    this.ordersFacade.cerateOrder(this.title, this.body);
+    this.ordersFacade.createOrder(this.title, this.body);
+    this.title = '';
+    this.body = '';
   }
 }
