@@ -29,7 +29,7 @@ export class OrdersFacadeService {
     selectedOrderIsLoading$ = this.store.select(selectSelectedOrderLoading);
     selectedOrderError$ = this.store.select(selectSelectedOrderError);
 
-    createOrderIsLoading$ = this.store.select(selectCreateOrderLoading);
+    createOrderLoading$ = this.store.select(selectCreateOrderLoading);
     createOrderError$ = this.store.select(selectCreateOrderError);
 
     loadOrders(): void {
