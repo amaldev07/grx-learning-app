@@ -16,7 +16,7 @@ export class SelectedOrderComponent {
 
   selectedOrderDetails$ = this.ordersFacade.selectedOrderDetails$;
   selectedOrderIsLoading$ = this.ordersFacade.selectedOrderIsLoading$;
-  selectedOrderErrror$ = this.ordersFacade.selectedOrderErrror$;
+  selectedOrderError$ = this.ordersFacade.selectedOrderError$;
   constructor() {
   }
 

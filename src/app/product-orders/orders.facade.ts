@@ -24,7 +24,7 @@ export class OrdersFacadeService {
 
     selectedOrderDetails$ = this.store.select(selectSelectedOrder);
     selectedOrderIsLoading$ = this.store.select(selectSelectedOrderLoading);
-    selectedOrderErrror$ = this.store.select(selectSelectedOrderError);
+    selectedOrderError$ = this.store.select(selectSelectedOrderError);
 
     loadOrders(): void {
         this.store.dispatch(OrdersActions.loadOrders());
