@@ -31,17 +31,17 @@ export const selectFirstTenOrders = createSelector(
 );
 
 
-export const selectSlectedOrder = createSelector(
+export const selectSelectedOrder = createSelector(
     selectOrdersState,
     (state) => state.selectedOrder
 );
 
-export const selectSlectedOrderLoading = createSelector(
+export const selectSelectedOrderLoading = createSelector(
     selectOrdersState,
     (state) => state.selectedOrderLoading
 );
 
-export const selectSlectedOrderError = createSelector(
+export const selectSelectedOrderError = createSelector(
     selectOrdersState,
     (state) => state.selectedOrderError
 );

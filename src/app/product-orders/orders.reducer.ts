@@ -37,6 +37,7 @@ export const ordersReducer = createReducer(
     /* --------------------- */
     on(OrdersActions.loadSelectedOrder, (state) => ({
         ...state,
+        selectedOrder: null,
         selectedOrderLoading: true,
         selectedOrderError: null,
     })),

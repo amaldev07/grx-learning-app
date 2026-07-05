@@ -1,6 +1,12 @@
 import { inject, Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { selectOrders, selectOrdersError, selectOrdersLoading, selectFirstTenOrders, selectTotalOrders, selectSlectedOrderError, selectSlectedOrderLoading, selectSlectedOrder } from './orders.selectors';
+import {
+    selectOrders, selectOrdersError, selectOrdersLoading,
+    selectFirstTenOrders, selectTotalOrders,
+    selectSelectedOrder,
+    selectSelectedOrderLoading,
+    selectSelectedOrderError
+} from './orders.selectors';
 import { OrdersActions } from './orders.actions';
 
 
@@ -16,9 +22,9 @@ export class OrdersFacadeService {
     totalOrders$ = this.store.select(selectTotalOrders);
     firstTenOrders$ = this.store.select(selectFirstTenOrders);
 
-    selectedOrderDetails$ = this.store.select(selectSlectedOrder);
-    selectedOrderIsLoading$ = this.store.select(selectSlectedOrderLoading);
-    selectedOrderErrror$ = this.store.select(selectSlectedOrderError);
+    selectedOrderDetails$ = this.store.select(selectSelectedOrder);
+    selectedOrderIsLoading$ = this.store.select(selectSelectedOrderLoading);
+    selectedOrderErrror$ = this.store.select(selectSelectedOrderError);
 
     loadOrders(): void {
         this.store.dispatch(OrdersActions.loadOrders());

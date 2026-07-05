@@ -1,7 +1,5 @@
-import { Component, computed, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { map } from 'rxjs';
 import { OrdersFacadeService } from '../orders.facade';
 import { AsyncPipe } from '@angular/common';
 

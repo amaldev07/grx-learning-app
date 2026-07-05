@@ -44,7 +44,7 @@ export class OrdersEffects {
                     catchError((error) =>
                         of(
                             OrdersActions.loadSelectedOrderFailure({
-                                error: error.message || 'Failed to load orders',
+                                error: error.message || 'Failed to load selected order',
                             })
                         )
                     )
