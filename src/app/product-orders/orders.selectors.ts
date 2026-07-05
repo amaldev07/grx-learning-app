@@ -45,3 +45,13 @@ export const selectSelectedOrderError = createSelector(
     selectOrdersState,
     (state) => state.selectedOrderError
 );
+
+export const selectCreateOrderLoading = createSelector(
+    selectOrdersState,
+    (state) => state.createOrderLoading
+);
+
+export const selectCreateOrderError = createSelector(
+    selectOrdersState,
+    (state) => state.createOrderError
+);

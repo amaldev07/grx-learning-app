@@ -1,8 +1,16 @@
 <h3>Create Order</h3>
-<input type="text" placeholder="Title" [(ngModel)]="title" />
-<textarea placeholder="Body" [(ngModel)]="body"></textarea>
-<button type="button" (click)="createOrder()">
-    Create Order </button>
+@if(createOrderLoading$ |async){
+Creating Order....
+}
+@if(createOrderError$ |async; as error){
+<p style="color: red;">{{ error }}</p>
+}
+<div style="border: 1px solid grey; border-radius: 8px; margin: 10px;">
+    <input class="form-item" type="text" placeholder="Title" [(ngModel)]="title" />
+    <textarea class="form-item" placeholder="Body" [(ngModel)]="body"></textarea>
+    <button class="form-item" type="button" (click)="createOrder()">
+        Create Order </button>
+</div>
 
 
 <button type="button" (click)="loadOrders()">

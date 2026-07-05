@@ -5,7 +5,9 @@ import {
     selectFirstTenOrders, selectTotalOrders,
     selectSelectedOrder,
     selectSelectedOrderLoading,
-    selectSelectedOrderError
+    selectSelectedOrderError,
+    selectCreateOrderLoading,
+    selectCreateOrderError
 } from './orders.selectors';
 import { OrdersActions } from './orders.actions';
 import { Order } from './orders.model';
@@ -26,6 +28,9 @@ export class OrdersFacadeService {
     selectedOrderDetails$ = this.store.select(selectSelectedOrder);
     selectedOrderIsLoading$ = this.store.select(selectSelectedOrderLoading);
     selectedOrderError$ = this.store.select(selectSelectedOrderError);
+
+    createOrderIsLoading$ = this.store.select(selectCreateOrderLoading);
+    createOrderError$ = this.store.select(selectCreateOrderError);
 
     loadOrders(): void {
         this.store.dispatch(OrdersActions.loadOrders());

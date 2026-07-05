@@ -14,6 +14,6 @@ export interface OrdersState {
   selectedOrderLoading: boolean;
   selectedOrderError: string | null;
 
-  createOderLoading: boolean;
+  createOrderLoading: boolean;
   createOrderError: string | null;
 }

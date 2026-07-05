@@ -57,7 +57,7 @@ export class OrdersEffects {
         return this.actions$.pipe(
             ofType(OrdersActions.createOrder),
 
-            switchMap(({ order }) =>
+            mergeMap(({ order }) =>
                 this.ordersService.createOrder(order).pipe(
                     map((order) =>
                         OrdersActions.createOrderSuccess({ order })
