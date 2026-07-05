@@ -11,6 +11,8 @@ export const initialState: OrdersState = {
     selectedOrder: null,
     selectedOrderLoading: false,
     selectedOrderError: null,
+    createOderLoading: false,
+    createOrderError: null,
 };
 
 export const ordersReducer = createReducer(
@@ -53,5 +55,22 @@ export const ordersReducer = createReducer(
         ...state,
         selectedOrderLoading: false,
         selectedOrderError: action.error,
-    }))
+    })),
+    /* --------------------- */
+    on(OrdersActions.createOrder, (state) => ({
+        ...state,
+        createOderLoading: true,
+        createOrderError: null
+    })),
+    on(OrdersActions.createOrderSuccess, (state, action) => ({
+        ...state,
+        orders: [action.order, ...state.orders],
+        createOderLoading: false,
+        createOrderError: null
+    })),
+    on(OrdersActions.createOrderFailure, (state, action) => ({
+        ...state,
+        createOderLoading: false,
+        createOrderError: action.error,
+    })),
 );

@@ -1,3 +1,10 @@
+<h3>Create Order</h3>
+<input type="text" placeholder="Title" [(ngModel)]="title" />
+<textarea placeholder="Body" [(ngModel)]="body"></textarea>
+<button type="button" (click)="createOrder()">
+    Create Order </button>
+
+
 <button type="button" (click)="loadOrders()">
     Load Orders
 </button>

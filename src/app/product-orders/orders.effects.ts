@@ -52,4 +52,25 @@ export class OrdersEffects {
             )
         );
     });
+
+    createOrder$ = createEffect(() => {
+        return this.actions$.pipe(
+            ofType(OrdersActions.createOrder),
+
+            switchMap(({ order }) =>
+                this.ordersService.createOrder(order).pipe(
+                    map((order) =>
+                        OrdersActions.createOrderSuccess({ order })
+                    ),
+                    catchError((error) =>
+                        of(
+                            OrdersActions.createOrderFailure({
+                                error: error.message || 'Failed to create Order',
+                            })
+                        )
+                    )
+                )
+            )
+        );
+    });
 }

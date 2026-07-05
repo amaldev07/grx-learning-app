@@ -8,6 +8,7 @@ import {
     selectSelectedOrderError
 } from './orders.selectors';
 import { OrdersActions } from './orders.actions';
+import { Order } from './orders.model';
 
 
 @Injectable({
@@ -32,5 +33,14 @@ export class OrdersFacadeService {
 
     getSelectedOrder(id: number): void {
         this.store.dispatch(OrdersActions.loadSelectedOrder({ id }));
+    }
+
+    cerateOrder(title: string, body: string) {
+        let order: Omit<Order, 'id'> = {
+            userId: 1,
+            title,
+            body
+        };
+        this.store.dispatch(OrdersActions.createOrder({ order }))
     }
 }
