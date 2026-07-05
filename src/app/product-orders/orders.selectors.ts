@@ -29,3 +29,19 @@ export const selectFirstTenOrders = createSelector(
     selectOrders,
     (orders) => orders.slice(0, 10)
 );
+
+
+export const selectSlectedOrder = createSelector(
+    selectOrdersState,
+    (state) => state.selectedOrder
+);
+
+export const selectSlectedOrderLoading = createSelector(
+    selectOrdersState,
+    (state) => state.selectedOrderLoading
+);
+
+export const selectSlectedOrderError = createSelector(
+    selectOrdersState,
+    (state) => state.selectedOrderError
+);

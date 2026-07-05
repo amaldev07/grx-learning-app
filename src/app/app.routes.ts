@@ -3,7 +3,7 @@ import { UsersComponent } from './users/users.component';
 import { Products } from './products/products';
 import { Books } from './books/books';
 import { OrdersComponent } from './product-orders/orders.component';
-import { SelectedOrderComponent } from './product-orders/selected-order.component';
+import { SelectedOrderComponent } from './product-orders/selected-order/selected-order.component';
 
 export const routes: Routes = [
   {

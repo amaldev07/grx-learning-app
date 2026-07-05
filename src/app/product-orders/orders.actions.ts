@@ -7,5 +7,9 @@ export const OrdersActions = createActionGroup({
         'Load Orders': emptyProps(),
         'Load Orders Success': props<{ orders: Order[] }>(),
         'Load Orders Failure': props<{ error: string }>(),
+
+        'Load Selected Order': props<{ id: number }>(),
+        'Load Selected Order Success': props<{ order: Order }>(),
+        'Load Selected Order Failure': props<{ error: string }>(),
     }
 });

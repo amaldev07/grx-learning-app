@@ -6,7 +6,11 @@ export interface Order {
 }
 
 export interface OrdersState {
-    orders: Order[];
-    loading: boolean;
-    error: string | null;
+  orders: Order[];
+  loading: boolean;
+  error: string | null;
+
+  selectedOrder: Order | null;
+  selectedOrderLoading: boolean;
+  selectedOrderError: string | null;
 }

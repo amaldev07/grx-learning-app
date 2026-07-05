@@ -12,4 +12,8 @@ export class OrdersService {
   getOrders(): Observable<Order[]> {
     return this.http.get<Order[]>('https://jsonplaceholder.typicode.com/posts');
   }
+
+  getSelectedOrder(id: number): Observable<Order> {
+    return this.http.get<Order>(`https://jsonplaceholder.typicode.com/posts/${id}`);
+  }
 }

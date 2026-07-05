@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { catchError, map, mergeMap, of } from 'rxjs';
+import { catchError, map, mergeMap, of, switchMap } from 'rxjs';
 import { OrdersService } from './orders.service';
 import { OrdersActions } from './orders.actions';
 
@@ -22,6 +22,28 @@ export class OrdersEffects {
                     catchError((error) =>
                         of(
                             OrdersActions.loadOrdersFailure({
+                                error: error.message || 'Failed to load orders',
+                            })
+                        )
+                    )
+                )
+            )
+        );
+    });
+
+    loadSelectedOrder$ = createEffect(() => {
+        return this.actions$.pipe(
+            ofType(OrdersActions.loadSelectedOrder),
+
+            switchMap(({ id }) =>
+                this.ordersService.getSelectedOrder(id).pipe(
+                    map((order) =>
+                        OrdersActions.loadSelectedOrderSuccess({ order })
+                    ),
+
+                    catchError((error) =>
+                        of(
+                            OrdersActions.loadSelectedOrderFailure({
                                 error: error.message || 'Failed to load orders',
                             })
                         )
